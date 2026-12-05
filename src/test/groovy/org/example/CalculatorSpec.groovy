@@ -5,9 +5,25 @@ import spock.lang.Unroll
 
 class CalculatorSpec extends Specification{
 
+    Calculator calculator;
+
+    def setupSpec(){
+        println("test begin");
+    }
+
+    def cleanupSpec(){
+        print("test end");
+    }
+    def setup(){
+        println("setup test")
+        calculator = new Calculator();
+    }
+
+    def cleanup(){
+        println("cleanup");
+    }
+
     def "should add two numbers"(){
-        given:
-        def calculator = new Calculator();
         when:
         def result = calculator.add(10,20);
         then :
@@ -15,8 +31,6 @@ class CalculatorSpec extends Specification{
     }
 
     def "should subtract two number"(){
-        given:
-        def calculator = new Calculator();
         when:
         def res =calculator.subtract(20,10);
         then :
@@ -24,8 +38,6 @@ class CalculatorSpec extends Specification{
     }
 
     def "should multiply "(){
-        given:
-        def calculator = new Calculator();
         when:
         def res = calculator.multiply(5,5);
         then :
